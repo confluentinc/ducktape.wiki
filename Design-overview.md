@@ -37,6 +37,7 @@ ducktape outputs results to a top level directory <test_id>_results, and aliases
         service_logs
             <service_name>/<instance_id>
                 <various logs from this service>
+    ...
 ```
 
 #### Signal catching

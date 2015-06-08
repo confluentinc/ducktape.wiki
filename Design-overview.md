@@ -29,16 +29,14 @@ Command | Effect
 ducktape outputs results to a top level directory <test_id>_results, and aliases the directory latest_results to this directory
 ```
 <test_id>_results
-    summary - top level summary - indicates single aggregate PASS/FAIL and all individual PASS/FAIL results. Each entry gives enough information to easily 
-    <test_class>/<test_method> (e.g. test_thing) or <test_method>__<param> (e.g. test_thing__1) The second form is used for parametrized tests
-        metadata - e.g. parameters present in parametrized case, a simple file with parameter values (might be more complex than a simple count)
-        summary - PASS/FAIL 
-        test_logs - log(s) from logic in test driver go here
-            log.info
-            log.debug
+    summary - top level report
+    html_report - html view of top level report
+    <test_class>/<test_method> 
+        log.info - info level logs from test driver
+        log.debug
         service_logs
-            <service_name>[__<num>]/<instance_id>  - e.g. kafka_service__1/3 - means 1st kafka service in test on
-            metadata
+            <service_name>/<instance_id>
+                <various logs from this service>
 ```
 
 #### Signal catching

@@ -28,7 +28,7 @@ Command | Effect
 #### Output
 ducktape outputs results to a top level directory <test_id>_results, and aliases the directory latest_results to this directory
 ```
-<test_id>_results
+<session_id>
     summary - top level report
     html_report - html view of top level report
     <test_class>/<test_method> 

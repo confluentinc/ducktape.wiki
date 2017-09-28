@@ -61,7 +61,7 @@ Developer stuff/design
 #### Concepts
 Broadly there are two tasks - cluster management and test running. Test discovery and test running will be modeled roughly off of junit or junit style python testing frameworks (think unittest, nose, pytest)
 
-#####Test running
+##### Test running
 * TestId - each run of ducktape is assigned a unique id which is used in part as a way to group test results together
 * TestSuite or TestGroup - a logical grouping of tests - this concept isn’t formalized as a class, but tests that are grouped together in the same class will be grouped together in reports
 * TestCase or SingleTest - this is a concept, not a class - refers to a ‘single test thing’ (need a better word for smallest atomic test unit)
@@ -69,36 +69,36 @@ Broadly there are two tasks - cluster management and test running. Test discover
 * TestRunner - runs discovered tests. First pass will be not much more than a for loop
 * TestResult - shared results object that will store aggregate test results in memory
 
-#####Cluster and service management
+##### Cluster and service management
 * Cluster
 * Service
 
-####Various requirements
-#####Test run control  - What do we need out of test running?
+#### Various requirements
+##### Test run control  - What do we need out of test running?
 * run one, run a subset of tests, discover tests
 * easy automation
 * parallelization across many machines - allocate machines to tests when available
 * parametrizable tests
 
 
-#####Test discovery
+##### Test discovery
 what is a test?
 * a test is a test method in a test class
 * a test class is a leafy subclass of ‘Test’ in a module that looks like a test. Test classes provide a logical grouping for tests.
 * a test method is a method in a test class that looks like a test
 * a test class can have multiple test methods - these will be grouped together
 
-#####Parametrize test
+##### Parametrize test
 Probably with decorators? Want an easy way to run a given test multiple times with different configurations (from files, dynamically generated etc)
 
-#####Collection/summary
+##### Collection/summary
 * summary/reporting, performance stats
 * machine stats during run (naarad style - cpu usage, heap, etc)
 * log collection
 * regression checks, particularly for performance tests
 
 
-####Cluster management
+#### Cluster management
 * kill, bounce, individual nodes
 * multiple service instances (e.g. two kafka clusters)
 * individual nodes in the same logical service can have different binary versions
@@ -106,12 +106,12 @@ can change
 
 services
 
-####Service configuration
+#### Service configuration
 * Basic templates are easy: http://jinja.pocoo.org/docs/dev/intro/#basic-api-usage, if you use something like template.render(self.__dict__) from within a test you can just use any member fields on the Test when rendering the template.
 * We could use their Loader infrastructure to standardize test asset layouts http://jinja.pocoo.org/docs/dev/api/#loaders Can probably support pulling from multiple sources so, e.g., templates can be located with services, not just tests, which further encourages reuse without having to embed templates directly into tests/services
 Jinja2 is a very commonly used templating engine within the Python community and is more than flexible enough for our needs. We could consider other options, but I think this is a pretty minor decision
 
-#####Longer term
+##### Longer term
 * chaos-monkey-like functionality
 * network control (simulate partitions, latency, dropped packets)
 
